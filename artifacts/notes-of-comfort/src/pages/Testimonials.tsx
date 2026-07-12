@@ -1,6 +1,13 @@
 import { motion } from 'framer-motion';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+} from '@/components/ui/carousel';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -48,21 +55,27 @@ export default function Testimonials() {
           >
             Handwritten words from the people our music reaches.
           </motion.p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {testimonials.map((t) => (
-              <motion.div
-                key={t.img}
-                className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex items-center justify-center p-6 min-h-[200px]"
-                {...fadeUp}
-              >
-                <img
-                  alt={t.alt}
-                  className="w-full h-auto object-contain max-h-52"
-                  src={`${BASE}images/${t.img}`}
-                />
-              </motion.div>
-            ))}
-          </div>
+          <motion.div {...fadeUp}>
+            <Carousel opts={{ align: 'start', loop: true }} className="px-2 md:px-12">
+              <CarouselContent>
+                {testimonials.map((t) => (
+                  <CarouselItem key={t.img} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex items-center justify-center p-6 min-h-[200px] h-full">
+                      <img
+                        alt={t.alt}
+                        className="w-full h-auto object-contain max-h-52"
+                        src={`${BASE}images/${t.img}`}
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              <div className="flex justify-center gap-4 mt-8">
+                <CarouselPrevious className="static translate-y-0 text-primary" />
+                <CarouselNext className="static translate-y-0 text-primary" />
+              </div>
+            </Carousel>
+          </motion.div>
         </div>
       </main>
       <Footer />
