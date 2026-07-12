@@ -347,6 +347,57 @@
     @apply hidden;
   }
 
+  /* Continuous horizontal scrolling photo gallery (left-to-right, pauses on hover) */
+  .scrolling-gallery {
+    width: 100%;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 5%,
+      black 95%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      black 5%,
+      black 95%,
+      transparent 100%
+    );
+  }
+
+  .scrolling-gallery-track {
+    display: flex;
+    width: max-content;
+    animation-name: scroll-gallery-ltr;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .scrolling-gallery:hover .scrolling-gallery-track {
+    animation-play-state: paused;
+  }
+
+  .scrolling-gallery-item {
+    flex-shrink: 0;
+  }
+
+  @keyframes scroll-gallery-ltr {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scrolling-gallery-track {
+      animation: none;
+    }
+  }
+
   /* Placeholder styling for contentEditable div */
   [contenteditable][data-placeholder]:empty::before {
     content: attr(data-placeholder);

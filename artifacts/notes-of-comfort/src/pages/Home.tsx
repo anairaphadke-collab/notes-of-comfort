@@ -3,13 +3,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FormModal from '@/components/FormModal';
 import { DialogTrigger } from '@/components/ui/dialog';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from '@/components/ui/carousel';
+import ScrollingGallery from '@/components/ScrollingGallery';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -130,85 +124,68 @@ export default function Home() {
       </section>
 
       {/* Where We Perform */}
-      <section id="locations" className="py-24 md:py-32 px-6 bg-background">
-        <div className="max-w-6xl mx-auto">
+      <section id="locations" className="py-24 md:py-32 bg-background overflow-hidden">
+        <div className="max-w-6xl mx-auto px-6">
           <motion.h2
             className="text-4xl md:text-5xl font-serif text-primary mb-16 text-center"
             {...fadeUp}
           >
             Where We Perform
           </motion.h2>
-          <motion.div {...fadeUp}>
-            <Carousel opts={{ align: 'start', loop: true }} className="px-2 md:px-12">
-              <CarouselContent>
-                {locations.map((loc) => (
-                  <CarouselItem key={loc.name} className="md:basis-1/2 lg:basis-1/3">
-                    <div className="group bg-white rounded-lg shadow-md overflow-hidden flex flex-col h-full">
-                      <div className="overflow-hidden aspect-[4/3] flex-shrink-0">
-                        <img
-                          alt={loc.alt}
-                          className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                          src={`${BASE}images/${loc.img}`}
-                        />
-                      </div>
-                      <div className="flex flex-col flex-1 px-6 pb-8 pt-6 text-center md:text-left">
-                        <h3 className="font-serif text-2xl text-primary mb-3">{loc.name}</h3>
-                        <p className="font-sans font-light text-slate-600 leading-relaxed text-base">
-                          {loc.desc}
-                        </p>
-                      </div>
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="flex justify-center gap-4 mt-8">
-                <CarouselPrevious className="static translate-y-0 text-primary" />
-                <CarouselNext className="static translate-y-0 text-primary" />
-              </div>
-            </Carousel>
-          </motion.div>
         </div>
+        <motion.div {...fadeUp}>
+          <ScrollingGallery
+            items={locations}
+            itemKey={(loc) => loc.name}
+            speed={34}
+            renderItem={(loc) => (
+              <div className="group relative w-72 md:w-80 rounded-lg shadow-md overflow-hidden aspect-[4/3]">
+                <img
+                  alt={loc.alt}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  src={`${BASE}images/${loc.img}`}
+                  draggable={false}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-5">
+                  <h3 className="font-serif text-xl text-white">{loc.name}</h3>
+                </div>
+              </div>
+            )}
+          />
+        </motion.div>
       </section>
 
       {/* Our Instruments */}
-      <section className="py-24 md:py-32 px-6 bg-primary">
-        <div className="max-w-5xl mx-auto">
+      <section className="py-24 md:py-32 bg-primary overflow-hidden">
+        <div className="max-w-5xl mx-auto px-6">
           <motion.h2
-            className="text-4xl md:text-5xl font-serif text-white text-center mb-10"
+            className="text-4xl md:text-5xl font-serif text-white text-center mb-16"
             {...fadeUp}
           >
             Our Instruments
           </motion.h2>
-          <motion.div {...fadeUp}>
-            <Carousel opts={{ align: 'start', loop: true }} className="px-2 md:px-12">
-              <CarouselContent>
-                {instruments.map((inst) => (
-                  <CarouselItem key={inst.name} className="md:basis-1/3">
-                    <div className="flex flex-col items-center text-center">
-                      <div className="w-72 h-72 rounded-full overflow-hidden mx-auto mb-7 aspect-square ring-2 ring-white/20 flex-shrink-0">
-                        <img
-                          alt={inst.alt}
-                          className="w-full h-full object-cover object-center"
-                          src={`${BASE}images/${inst.img}`}
-                        />
-                      </div>
-                      <h3 className="font-serif text-2xl md:text-3xl text-white mb-3">
-                        {inst.name}
-                      </h3>
-                      <p className="font-sans font-light text-slate-200 leading-relaxed max-w-xs mx-auto">
-                        {inst.desc}
-                      </p>
-                    </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <div className="flex justify-center gap-4 mt-8">
-                <CarouselPrevious className="static translate-y-0 text-white border-white/40 bg-transparent hover:bg-white/10 hover:text-white" />
-                <CarouselNext className="static translate-y-0 text-white border-white/40 bg-transparent hover:bg-white/10 hover:text-white" />
-              </div>
-            </Carousel>
-          </motion.div>
         </div>
+        <motion.div {...fadeUp}>
+          <ScrollingGallery
+            items={instruments}
+            itemKey={(inst) => inst.name}
+            speed={28}
+            renderItem={(inst) => (
+              <div className="group flex flex-col items-center text-center w-56 md:w-64">
+                <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden mb-5 ring-2 ring-white/20">
+                  <img
+                    alt={inst.alt}
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                    src={`${BASE}images/${inst.img}`}
+                    draggable={false}
+                  />
+                </div>
+                <h3 className="font-serif text-xl md:text-2xl text-white">{inst.name}</h3>
+              </div>
+            )}
+          />
+        </motion.div>
       </section>
 
       {/* Perform With Us */}
