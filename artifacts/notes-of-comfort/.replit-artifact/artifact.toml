@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Notes of Comfort"
+version = "1.0.0"
+id = "artifacts/notes-of-comfort"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22055
+
+[services.development]
+run = "pnpm --filter @workspace/notes-of-comfort run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/notes-of-comfort", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/notes-of-comfort/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22055"
+BASE_PATH = "/"
