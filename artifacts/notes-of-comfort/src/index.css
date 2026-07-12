@@ -375,10 +375,6 @@
     animation-iteration-count: infinite;
   }
 
-  .scrolling-gallery:hover .scrolling-gallery-track {
-    animation-play-state: paused;
-  }
-
   .scrolling-gallery-item {
     flex-shrink: 0;
   }

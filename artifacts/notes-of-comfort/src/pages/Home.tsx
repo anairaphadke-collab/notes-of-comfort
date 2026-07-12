@@ -43,10 +43,10 @@ const instruments = [
     desc: 'The majestic anchor of our performances, bringing sweeping resonance to any community space.',
   },
   {
-    img: 'inst2.png',
-    alt: 'Violin',
-    name: 'Violin',
-    desc: 'Intimate, expressive strings that deliver soaring melodies straight to the heart.',
+    img: 'trumpet.png',
+    alt: 'Trumpet',
+    name: 'Trumpet',
+    desc: 'Warm, radiant brass tones that bring bold energy and cheer to every performance.',
   },
   {
     img: 'flute.png',
@@ -138,6 +138,7 @@ export default function Home() {
             items={locations}
             itemKey={(loc) => loc.name}
             speed={34}
+            controlVariant="light"
             renderItem={(loc) => (
               <div className="group relative w-72 md:w-80 rounded-lg shadow-md overflow-hidden aspect-[4/3]">
                 <img
@@ -171,6 +172,7 @@ export default function Home() {
             items={instruments}
             itemKey={(inst) => inst.name}
             speed={28}
+            controlVariant="dark"
             renderItem={(inst) => (
               <div className="group flex flex-col items-center text-center w-56 md:w-64">
                 <div className="w-56 h-56 md:w-64 md:h-64 rounded-full overflow-hidden mb-5 ring-2 ring-white/20">
