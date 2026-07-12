@@ -1,2 +1,6 @@
 export * from "./generated/api";
-export * from "./generated/types";
+export type {
+  HealthStatus,
+  SubmitForm200,
+  SubmitFormBodyFormType,
+} from "./generated/types";

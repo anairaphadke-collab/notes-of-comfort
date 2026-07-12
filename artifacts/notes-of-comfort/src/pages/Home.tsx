@@ -1,6 +1,8 @@
 import { motion } from 'framer-motion';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
+import FormModal from '@/components/FormModal';
+import { DialogTrigger } from '@/components/ui/dialog';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -89,12 +91,32 @@ export default function Home() {
               warmth.
             </p>
             <div className="flex flex-wrap gap-4">
-              <button className="bg-white text-slate-900 px-9 py-4 rounded-xl font-sans font-semibold normal-case tracking-widest text-sm shadow-lg hover:bg-white/95 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                Volunteer With Us
-              </button>
-              <button className="bg-white text-slate-900 px-9 py-4 rounded-xl font-sans font-semibold normal-case tracking-widest text-sm shadow-lg hover:bg-white/95 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
-                Book a Free Performance
-              </button>
+              <FormModal
+                formType="volunteer"
+                title="Volunteer With Us"
+                description="Tell us a bit about yourself and we'll follow up about upcoming performance opportunities."
+                submitLabel="Submit Application"
+                trigger={
+                  <DialogTrigger asChild>
+                    <button className="bg-white text-slate-900 px-9 py-4 rounded-xl font-sans font-semibold normal-case tracking-widest text-sm shadow-lg hover:bg-white/95 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                      Volunteer With Us
+                    </button>
+                  </DialogTrigger>
+                }
+              />
+              <FormModal
+                formType="book-performance"
+                title="Book a Free Performance"
+                description="Share a few details about your community and we'll reach out to schedule a recital."
+                submitLabel="Request Performance"
+                trigger={
+                  <DialogTrigger asChild>
+                    <button className="bg-white text-slate-900 px-9 py-4 rounded-xl font-sans font-semibold normal-case tracking-widest text-sm shadow-lg hover:bg-white/95 hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200">
+                      Book a Free Performance
+                    </button>
+                  </DialogTrigger>
+                }
+              />
             </div>
           </motion.div>
         </div>

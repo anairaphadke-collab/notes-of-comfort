@@ -1,23 +1,39 @@
-import { useState } from 'react';
 import { motion } from 'framer-motion';
 import Nav from '@/components/Nav';
 import { useToast } from '@/hooks/use-toast';
+import { useSubmitForm } from '@workspace/api-client-react';
 
 export default function Contact() {
-  const [submitting, setSubmitting] = useState(false);
   const { toast } = useToast();
+  const { mutate, isPending } = useSubmitForm();
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitting(true);
-    window.setTimeout(() => {
-      setSubmitting(false);
-      toast({
-        title: 'Message sent',
-        description: "Thanks for reaching out — we'll get back to you soon.",
-      });
-      e.currentTarget.reset();
-    }, 600);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const name = String(formData.get('name') ?? '');
+    const email = String(formData.get('email') ?? '');
+    const message = String(formData.get('message') ?? '');
+
+    mutate(
+      { data: { formType: 'contact', name, email, message } },
+      {
+        onSuccess: () => {
+          toast({
+            title: 'Message sent',
+            description: "Thanks for reaching out — we'll get back to you soon.",
+          });
+          form.reset();
+        },
+        onError: () => {
+          toast({
+            title: 'Something went wrong',
+            description: 'Please try again in a moment, or email us directly.',
+            variant: 'destructive',
+          });
+        },
+      },
+    );
   };
 
   return (
@@ -95,10 +111,10 @@ export default function Contact() {
             </div>
             <button
               type="submit"
-              disabled={submitting}
+              disabled={isPending}
               className="w-full py-4 rounded-xl font-sans font-semibold text-sm text-white tracking-wide transition-all duration-200 hover:opacity-90 hover:-translate-y-0.5 active:translate-y-0 shadow-md disabled:opacity-60 disabled:cursor-not-allowed bg-primary"
             >
-              {submitting ? 'Sending…' : 'Send message'}
+              {isPending ? 'Sending…' : 'Send message'}
             </button>
           </motion.form>
         </div>

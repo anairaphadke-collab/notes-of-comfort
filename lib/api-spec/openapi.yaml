@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: forms
+    description: Form submission operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,49 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /forms/submit:
+    post:
+      operationId: submitForm
+      tags: [forms]
+      summary: Submit a site form
+      description: Sends a Volunteer, Book a Performance, or Contact form submission by email
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                formType:
+                  type: string
+                  enum: [volunteer, book-performance, contact]
+                name:
+                  type: string
+                  minLength: 1
+                email:
+                  type: string
+                phone:
+                  type: string
+                message:
+                  type: string
+              required:
+                - formType
+                - name
+                - email
+      responses:
+        "200":
+          description: Submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                required:
+                  - success
+        "400":
+          description: Invalid request
 components:
   schemas:
     HealthStatus:
