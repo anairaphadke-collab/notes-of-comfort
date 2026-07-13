@@ -26,11 +26,10 @@ export default function About() {
             <h2 className="font-serif text-2xl md:text-3xl text-primary mb-5">Our Mission</h2>
             <div className="w-10 h-px bg-primary/30 mb-7" />
             <p className="font-sans font-light text-slate-700 text-lg leading-relaxed">
-              At Notes of Comfort, we believe that kindness can make a meaningful difference. Our
-              mission is to bring comfort, encouragement, and connection to patients and seniors
-              through music and handwritten notes. Whether through a familiar melody or a
-              thoughtful message, we hope to brighten someone's day and remind them that they are
-              seen, valued, and cared for.
+              At Notes of Comfort, we believe music has the power to brighten someone's day. Our
+              mission is to bring free live performances by student musicians to hospitals, senior
+              living communities, rehabilitation centers, and other healthcare facilities. Through
+              music, we hope to create moments of comfort and connection for every listener.
             </p>
           </motion.section>
 
@@ -40,18 +39,18 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-16"
           >
-            <h2 className="font-serif text-2xl md:text-3xl text-primary mb-5">Meet the Founder</h2>
+            <h2 className="font-serif text-2xl md:text-3xl text-primary mb-5">
+              Founder and President
+            </h2>
             <div className="w-10 h-px bg-primary/30 mb-7" />
             <p className="font-sans font-light text-slate-700 text-lg leading-relaxed">
               Anaira Phadke is a sophomore at Presentation High School in San Jose, California. She
-              has studied piano for over ten years and has been recognized through several
-              regional and national competitions, including an invitation to perform at Carnegie
-              Hall. In 2024, she began volunteering through piano performances at Hearts & Minds
-              Activity Center and later expanded her performances to multiple healthcare
-              facilities, including senior living communities and hospitals, after seeing the
-              positive impact music had on patients and residents. Those experiences led her to
-              establish Notes of Comfort, bringing together music and handwritten messages to
-              support patients and seniors.
+              has studied piano for over ten years and has been recognized through regional and
+              national competitions, including an invitation to perform at Carnegie Hall. Inspired
+              by the impact live music had on patients and seniors during her volunteer
+              performances at healthcare facilities across the Bay Area, she founded Notes of
+              Comfort to bring together student musicians dedicated to sharing their talents with
+              their communities.
             </p>
           </motion.section>
 
