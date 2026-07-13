@@ -67,9 +67,9 @@ export default function Home() {
           <img
             alt="A grand piano on stage"
             className="w-full h-full object-cover object-center"
-            src={`${BASE}images/hero-piano.jpg`}
+            src={`${BASE}images/hero-piano.png`}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/80" />
+          <div className="absolute inset-0 bg-black/25" />
         </div>
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 pb-24 md:pb-36">
           <motion.div
