@@ -78,18 +78,15 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
           >
-            <p className="font-sans font-light text-white/70 text-sm normal-case tracking-[0.2em] mb-5">
-              Free live performances · Student musicians · Senior communities
-            </p>
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-serif text-white leading-[1.08] mb-6">
               Music That
               <br />
               Comforts
             </h1>
             <p className="text-base md:text-lg font-sans font-light text-white/80 mb-10 leading-relaxed max-w-[52ch]">
-              Student musicians bring soothing, live instrumental concerts to seniors in care
-              communities — easing stress, reviving memories, and creating moments of genuine
-              warmth.
+              Student musicians volunteer their time to bring soothing, live instrumental
+              performances directly to local hospitals, rehabilitation centers, senior homes, and
+              other healthcare facilities.
             </p>
             <div className="flex flex-wrap gap-4">
               <FormModal

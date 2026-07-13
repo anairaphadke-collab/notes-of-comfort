@@ -46,6 +46,7 @@ export default function Nav({ variant = 'solid' }: NavProps) {
   };
 
   const linkColor = isSolid ? 'text-primary' : 'text-white';
+  const navTextShadow = isSolid ? undefined : { textShadow: '0 2px 16px rgba(0,0,0,0.35)' };
 
   return (
     <nav
@@ -55,7 +56,10 @@ export default function Nav({ variant = 'solid' }: NavProps) {
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div
+        className="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center"
+        style={navTextShadow}
+      >
         <Link
           href="/"
           className={`font-serif font-semibold text-2xl tracking-wide hover:opacity-80 transition-opacity ${linkColor}`}
