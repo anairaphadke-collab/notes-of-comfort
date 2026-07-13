@@ -39,19 +39,48 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mb-16"
           >
-            <h2 className="font-serif text-2xl md:text-3xl text-primary mb-5">
-              Founder and President
-            </h2>
-            <div className="w-10 h-px bg-primary/30 mb-7" />
-            <p className="font-sans font-light text-slate-700 text-lg leading-relaxed">
-              Anaira Phadke is a sophomore at Presentation High School in San Jose, California. She
-              has studied piano for over ten years and has been recognized through regional and
-              national competitions, including an invitation to perform at Carnegie Hall. Inspired
-              by the impact live music had on patients and seniors during her volunteer
-              performances at healthcare facilities across the Bay Area, she founded Notes of
-              Comfort to bring together student musicians dedicated to sharing their talents with
-              their communities.
-            </p>
+            <div className="flex flex-col sm:flex-row gap-8 items-start">
+              <div className="w-full sm:w-56 aspect-[4/5] sm:aspect-square shrink-0 rounded-3xl overflow-hidden shadow-md bg-primary/10 flex items-center justify-center">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  className="w-20 h-20 text-primary/40"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M4 20.5c0-3.6 3.58-6.5 8-6.5s8 2.9 8 6.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </div>
+
+              <div className="flex-1 min-w-0">
+                <div className="inline-block bg-primary/15 rounded-3xl px-6 py-4 mb-6">
+                  <h2 className="font-serif text-2xl md:text-3xl text-primary leading-tight">
+                    Anaira Phadke
+                  </h2>
+                  <p className="font-sans font-medium text-sm md:text-base text-primary/80 tracking-wide mt-1">
+                    Founder and President
+                  </p>
+                </div>
+                <p className="font-sans font-light text-slate-700 text-lg leading-relaxed">
+                  Anaira Phadke is a sophomore at Presentation High School in San Jose, California.
+                  She has studied piano for over ten years and has been recognized through regional
+                  and national competitions, including an invitation to perform at Carnegie Hall.
+                  Inspired by the impact live music had on patients and seniors during her
+                  volunteer performances at healthcare facilities across the Bay Area, she founded
+                  Notes of Comfort to bring together student musicians dedicated to sharing their
+                  talents with their communities.
+                </p>
+              </div>
+            </div>
           </motion.section>
 
           <motion.div
