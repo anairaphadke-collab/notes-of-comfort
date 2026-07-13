@@ -54,6 +54,18 @@ const instruments = [
     name: 'Flute',
     desc: 'Bright, airy, and uplifting woodwind tones that bring light and joy to every room.',
   },
+  {
+    img: 'clarinet.png',
+    alt: 'Clarinet',
+    name: 'Clarinet',
+    desc: 'Rich, mellow woodwind tones that add warmth and gentle expression to every piece.',
+  },
+  {
+    img: 'viola.png',
+    alt: 'Viola',
+    name: 'Viola',
+    desc: 'Deep, velvety strings that add warmth and rich harmony beneath every melody.',
+  },
 ];
 
 export default function Home() {
