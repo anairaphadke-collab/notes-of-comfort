@@ -9,8 +9,6 @@ import {
   CarouselNext,
 } from '@/components/ui/carousel';
 
-const BASE = import.meta.env.BASE_URL;
-
 const fadeUp = {
   initial: { opacity: 0, y: 24 },
   whileInView: { opacity: 1, y: 0 },
@@ -20,16 +18,16 @@ const fadeUp = {
 
 const testimonials = [
   {
-    img: 'testimonial1.png',
-    alt: 'Handwritten note: Fabulous talent for someone so young, Anaira! Amazing.',
+    quote: 'Fabulous talent for someone so young, Anaira! Amazing.',
   },
   {
-    img: 'testimonial2.png',
-    alt: 'Handwritten note: My kids loved your music, Aniara.',
+    quote: 'My kids loved your music, Aniara.',
   },
   {
-    img: 'testimonial3.png',
-    alt: 'Handwritten note: Melodious tunes, pianist is always smiling — keep it up!!',
+    quote: 'Melodious tunes, pianist is always smiling — keep it up!!',
+  },
+  {
+    quote: 'Very graceful and passionate in their performances!',
   },
 ];
 
@@ -53,19 +51,17 @@ export default function Testimonials() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-center font-sans font-light text-slate-500 text-base mb-16 max-w-[50ch] mx-auto"
           >
-            Handwritten words from the people our music reaches.
+            Words from the people our music reaches.
           </motion.p>
           <motion.div {...fadeUp}>
             <Carousel opts={{ align: 'start', loop: true }} className="px-2 md:px-12">
               <CarouselContent>
                 {testimonials.map((t) => (
-                  <CarouselItem key={t.img} className="md:basis-1/2 lg:basis-1/3">
-                    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex items-center justify-center p-6 min-h-[200px] h-full">
-                      <img
-                        alt={t.alt}
-                        className="w-full h-auto object-contain max-h-52"
-                        src={`${BASE}images/${t.img}`}
-                      />
+                  <CarouselItem key={t.quote} className="md:basis-1/2 lg:basis-1/3">
+                    <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden flex items-center justify-center p-8 min-h-[200px] h-full">
+                      <p className="font-serif text-xl md:text-2xl text-primary text-center leading-relaxed">
+                        “{t.quote}”
+                      </p>
                     </div>
                   </CarouselItem>
                 ))}
