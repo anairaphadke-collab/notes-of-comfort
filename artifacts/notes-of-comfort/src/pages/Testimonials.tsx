@@ -18,13 +18,13 @@ const fadeUp = {
 
 const testimonials = [
   {
-    quote: 'Fabulous talent for someone so young, Anaira! Amazing.',
+    quote: 'Fabulous talent for someone so young! Amazing.',
   },
   {
-    quote: 'My kids loved your music, Aniara.',
+    quote: 'My kids loved your music.',
   },
   {
-    quote: 'Melodious tunes, pianist is always smiling — keep it up!!',
+    quote: 'Melodious tunes, pianist is always smiling, keep it up!!',
   },
   {
     quote: 'Very graceful and passionate in their performances!',
