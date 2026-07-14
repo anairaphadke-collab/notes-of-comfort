@@ -64,7 +64,7 @@ export default function Nav({ variant = 'solid' }: NavProps) {
           href="/"
           className={`flex items-center gap-2.5 font-serif font-semibold text-2xl tracking-wide hover:opacity-80 transition-opacity ${linkColor}`}
         >
-          <img src="/images/logo.png" alt="Notes of Comfort logo" className="h-9 w-9 rounded-full object-cover" />
+          <img src="/images/logo-icon.png" alt="Notes of Comfort logo" className="h-12 w-12 object-contain" />
           Notes of Comfort
         </Link>
         <div
