@@ -36,7 +36,7 @@ export default function Nav({ variant = 'solid' }: NavProps) {
   const isSolid = variant === 'solid' || scrolled;
 
   const handleAnchor = (href: string) => {
-    const id = href.split('#')[1];
+    const id = href.split('#');
     if (location === '/') {
       scrollToId(id);
     } else {
@@ -62,18 +62,21 @@ export default function Nav({ variant = 'solid' }: NavProps) {
       >
         <Link
           href="/"
-          className={`flex items-center gap-2.5 font-serif font-semibold text-2xl tracking-wide hover:opacity-80 transition-opacity ${linkColor}`}
+          className={`flex items-center gap-3 font-serif font-semibold text-2xl tracking-wide hover:opacity-80 transition-opacity ${linkColor}`}
         >
           <img
             src="/images/logo-icon.png"
             alt="Notes of Comfort logo"
-            className="w-auto h-10 max-w-none object-contain shrink-0"
+            className="w-auto h-12 max-w-none object-contain shrink-0"
+            style={{ 
+              clipPath: 'inset(0% 0% 0% 0% round 12px)',
+              borderRadius: '0px'
+            }}
           />
-          Notes of Comfort
+          <span>Notes of Comfort</span>
         </Link>
-        <div
-          className={`hidden md:flex gap-8 font-sans font-light text-sm tracking-widest normal-case ${linkColor}`}
-        >
+
+        <div className={`hidden md:flex gap-8 font-sans font-light text-sm tracking-widest normal-case ${linkColor}`} >
           {NAV_LINKS.map((item) => {
             const isActive = location === item.href;
             if (item.kind === 'anchor') {
@@ -100,9 +103,8 @@ export default function Nav({ variant = 'solid' }: NavProps) {
             );
           })}
         </div>
-        <div
-          className={`flex md:hidden gap-4 font-sans font-light text-xs tracking-widest normal-case ${linkColor}`}
-        >
+
+        <div className={`flex md:hidden gap-4 font-sans font-light text-xs tracking-widest normal-case ${linkColor}`} >
           <Link href="/" className="hover:opacity-70">
             Home
           </Link>
